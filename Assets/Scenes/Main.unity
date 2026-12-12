@@ -1012,6 +1012,7 @@ MonoBehaviour:
   chanceToEncounter: 0
   patienceBar: {fileID: 1700329885}
   patienceBarRect: {fileID: 1700329886}
+  combatDialogueBox: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1434,10 +1435,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37e5a13ff556e7d4c830677e36fae53f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  text: {fileID: 1752314224}
   dialogueBubble: {fileID: 745381820}
   directionalOptions: {fileID: 495062648}
+  charIndex: 0
   moving: 0
+  waitForPlayerInput: 0
 --- !u!1 &596570890
 GameObject:
   m_ObjectHideFlags: 0
@@ -2679,6 +2681,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1055540097}
   - component: {fileID: 1055540098}
+  - component: {fileID: 1055540099}
   m_Layer: 0
   m_Name: SceneManager
   m_TagString: Untagged
@@ -2714,6 +2717,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneManager
   winScene: {fileID: 791327139}
+  intro: {fileID: 1055540099}
+--- !u!114 &1055540099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055540096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2628854f659c61c4380f3c4241956bb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Intro
+  intro: {fileID: 11400000, guid: 4081fc335f0d7664789f86ffc037e0cb, type: 2}
+  mesh: {fileID: 1022402676}
+  scene: {fileID: 1166283987}
+  itemList: {fileID: 11400000, guid: bc052022c6c970a42bc2b38d33936da2, type: 2}
+  index: 0
 --- !u!1 &1134091034
 GameObject:
   m_ObjectHideFlags: 0

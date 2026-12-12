@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,10 +21,13 @@ public class BattleManager : MonoBehaviour
     public GameObject patienceBar;
 
     public RectTransform patienceBarRect;
+
+    public TextMeshProUGUI combatDialogueBox;
     private float baseWidth;
     private void Start()
     {
-        StartLevel();
+        //StartLevel();
+        d.SetDialogueBox(combatDialogueBox);
         d.ToggleDialogue(false);
         baseWidth = patienceBarRect.sizeDelta.x;
     }
