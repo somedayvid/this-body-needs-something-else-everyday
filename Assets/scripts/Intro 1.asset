@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc359a683d623a4aa75874db2f6fd45, type: 3}
+  m_Name: Intro 1
+  m_EditorClassIdentifier: Assembly-CSharp::CutSceneDialogue
+  textList:
+  - There's something wrong with your face
+  - There's always been something wrong
+  - With a lot of you
+  - You seem to be infected with something terrible
+  - You'd better steer clear of other people
+  - still...
+  - this body needs something else everyday.

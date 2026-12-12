@@ -11,17 +11,9 @@ public class Popups : MonoBehaviour
     public GameObject popup;
     public Transform popupScene;
 
-    public List<string> textPool;
+    public CutSceneDialogue textPool;
 
-    private void Start()
-    {
-        textPool = new List<string>();
-        textPool.Add("You're fucking up");
-        textPool.Add("What are you doing?");
-        StartSpawn();
-    }
-
-    private void StartSpawn()
+    public void StartSpawn()
     {
         StartCoroutine("SpawnPopup");
     }
@@ -38,7 +30,16 @@ public class Popups : MonoBehaviour
             0);
         pop.GetComponent<RectTransform>().anchoredPosition = spawnPos;
         pop.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
-        pop.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = textPool[Random.Range(0, textPool.Count)];
+        pop.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = textPool.textList[Random.Range(0, textPool.textList.Count)];
         StartCoroutine("SpawnPopup");
+    }
+
+    public void StopSpawn()
+    {
+        StopCoroutine("SpawnPopup");
+        while (popupScene.transform.childCount > 0)
+        {
+            Destroy(popupScene.transform.GetChild(0).gameObject);
+        }
     }
 }

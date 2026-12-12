@@ -5,15 +5,12 @@ using UnityEngine.UI;
 
 public class BattleManager : MonoBehaviour
 {
-    public Enemy currentEnemy;
+    private Enemy currentEnemy;
     private int questionsToAsk;
     private float currentPatience = 0;
     private int questionIndex;
 
-    public Dialogue d;
-    public MapManager mm;
     public EnemyList el;
-    public SceneManager sm;
 
     public float default_chanceToEncounter = 0.10f;
     public float chanceToEncounter;
@@ -24,25 +21,27 @@ public class BattleManager : MonoBehaviour
 
     public TextMeshProUGUI combatDialogueBox;
     private float baseWidth;
+
+    private float maxPatienceStartModifier;
     private void Start()
-    {
-        //StartLevel();
-        d.SetDialogueBox(combatDialogueBox);
-        d.ToggleDialogue(false);
+    {        
         baseWidth = patienceBarRect.sizeDelta.x;
     }
 
-    private void StartLevel()
+    public void StartLevel()
     {
-        mm.GenerateNewPath();
+        Dialogue.Get().SetDialogueBox(combatDialogueBox);
+        Dialogue.Get().ToggleDialogue(true);
+        NewEnemy(el.list[Random.Range(0, el.list.Count)]);
     }
 
     public void NewEnemy(Enemy e)
     {
         currentEnemy = e;
-        questionsToAsk = currentEnemy.questionsAsked;
+        questionsToAsk = Random.Range(1, DayCounter.Get().day + 1);
+        questionsToAsk = Mathf.Clamp(questionsToAsk, 1, 5);
 
-        d.ToggleDialogue(true);
+        Dialogue.Get().ToggleDialogue(true);
 
         currentPatience = currentEnemy.maxPatience;
 
@@ -53,7 +52,7 @@ public class BattleManager : MonoBehaviour
     {
         questionIndex = (int)Random.Range(0, currentEnemy.questionPool.Count - 1.0f);
 
-        d.SetText(currentEnemy.questionPool[questionIndex]);
+        Dialogue.Get().SetText(currentEnemy.questionPool[questionIndex]);
     }
 
     public void Response(int choice)
@@ -79,15 +78,13 @@ public class BattleManager : MonoBehaviour
 
     public void EnemyAttack()
     {
-        d.SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)]);
+        Dialogue.Get().SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)]);
         currentPatience *= 0.75f;
     }
 
     public IEnumerator EnemyLeaves()
     {
-        d.SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)]);
-        currentEnemy.questionsAsked++;
-        currentEnemy.questionsAsked = Mathf.Clamp(currentEnemy.questionsAsked, 0, 4);
+        Dialogue.Get().SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)]);
         patienceBar.SetActive(false);
         //i might want to grey out the dialogue options here too so the player doesnt try to click on them while we're leaving
 
@@ -102,16 +99,16 @@ public class BattleManager : MonoBehaviour
         patienceBar.SetActive(true);
 
         //give th eplayer the ability to move back
-        d.ToggleDialogue(false);
+        Dialogue.Get().ToggleDialogue(false);
     }
 
     public void CheckMovement(int direction)
     {
-        if (mm.CheckMove(direction))
+        if (MapManager.Get().CheckMove(direction))
         {
-            if (mm.AreWeThere())
+            if (MapManager.Get().AreWeThere())
             {
-                print("we mad eit");
+                ScenesManager.Get().DayFinished();
             }
             else
             {
@@ -119,6 +116,7 @@ public class BattleManager : MonoBehaviour
                 {
                     chanceToEncounter = default_chanceToEncounter;
                     NewEnemy(el.GetRandomEnemy());
+                    print("soemhow tell the player that even if you do everything right, you may fail");
                 }
                 else
                 {
@@ -128,6 +126,7 @@ public class BattleManager : MonoBehaviour
         }
         else
         {
+            print("tell the player taht they went the wrong way");
             NewEnemy(el.GetRandomEnemy());
         }
     }

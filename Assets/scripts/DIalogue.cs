@@ -12,16 +12,15 @@ public class Dialogue : MonoBehaviour
 
     public GameObject dialogueBubble;
     public GameObject directionalOptions;
-    public int charIndex = 0;
+    private int charIndex = 0;
 
     private UnityAction action;
     private float textSpeed;
 
-    public bool moving = false;
+    private bool waitForPlayerInput;
+    private float autoAdvanceTime;
 
     public static Dialogue instance;
-
-    public bool waitForPlayerInput;
 
     public static Dialogue Get()
     {
@@ -44,10 +43,11 @@ public class Dialogue : MonoBehaviour
         directionalOptions.SetActive(!ol);
     }
 
-    public void SetText(string line, float textSpeed = 0.15f, UnityAction onComplete = null)
+    public void SetText(string line, float textSpeed = 0.15f, UnityAction onComplete = null, float autoAdvanceTime = 0.0f)
     {
         text.text = line;
         action = onComplete;
+        this.autoAdvanceTime = autoAdvanceTime;
         charIndex = 0;
         this.textSpeed = textSpeed;
         text.maxVisibleCharacters = 0;
@@ -61,12 +61,25 @@ public class Dialogue : MonoBehaviour
         text.maxVisibleCharacters = charIndex;
         if (charIndex >= text.text.Length)
         {
-            waitForPlayerInput = true;
+            if (autoAdvanceTime > 0)
+            {
+                yield return new WaitForSeconds(autoAdvanceTime);
+                action?.Invoke();
+            }
+            else
+            {
+                waitForPlayerInput = true;
+            }
         }
         else
         {
             StartCoroutine("WriteChar");
         }
+    }
+
+    public void ClearCurrentMesh()
+    {
+        text.text = "";
     }
 
     private void Update()

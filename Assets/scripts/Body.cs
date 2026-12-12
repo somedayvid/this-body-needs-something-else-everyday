@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
-
 public enum BodyPartState
 {
     OKAY,
@@ -32,6 +30,14 @@ public class Body : MonoBehaviour
     public void ButtonDown(string bodypart)
     {
         //print("Pressed!");
+    }
+
+    public void Reset()
+    {
+        foreach(string s in bodyParts.Keys)
+        {
+            bodyParts[s].Reset();
+        }
     }
 
     private void Update()

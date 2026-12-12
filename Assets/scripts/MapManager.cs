@@ -9,16 +9,22 @@ public class MapManager : MonoBehaviour
 
     public int pathLength = 5;
 
+    public static MapManager instance;
+    public static MapManager Get()
+    {
+        return instance;
+    }
+    private void Awake()
+    {
+        instance = this;
+    }
+
     public void GenerateNewPath()
     {
         directionsPath = new List<int>();
         for (int i = 0; i < pathLength; i++)
         {
             directionsPath.Add(Random.Range(0, 3));
-        }
-        for (int i = 0; i < pathLength; i++) 
-        {
-            print(directionsPath[i]);
         }
     }
 
@@ -33,7 +39,6 @@ public class MapManager : MonoBehaviour
         if (direction == directionsPath[currentPathIndex])
         {
             currentPathIndex++;
-            print("ture");
             return true;
         }
         else return false;

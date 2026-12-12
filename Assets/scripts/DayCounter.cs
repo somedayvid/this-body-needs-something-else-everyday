@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class DayCounter : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static DayCounter instance;
+    public static DayCounter Get()
     {
-        
+        return instance;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        
+        instance = this;
+    }
+
+    public int day = 0;
+
+    public void IterateDay()
+    {
+        day++;
     }
 }

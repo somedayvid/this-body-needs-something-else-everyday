@@ -70,4 +70,9 @@ public class BodyPart : MonoBehaviour
     {
         currentHealth -= amt;
     }
+
+    public void Reset()
+    {
+        currentHealth = maxHealth;
+    }
 }
