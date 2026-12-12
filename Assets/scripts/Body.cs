@@ -1,0 +1,30 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Body : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+    public class BodyPart
+    {
+        float maxHealth;
+        float currentHealth;
+        float deteriorationRate;
+
+        BodyPart()
+        {
+
+        }
+    }
+
+    public Dictionary<string, BodyPart> bodyParts;
+}
