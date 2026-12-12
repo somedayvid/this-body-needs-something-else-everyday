@@ -9,10 +9,21 @@ public class BattleManager : MonoBehaviour
     private int questionIndex;
 
     public Dialogue d;
+    public MapManager mm;
+    public EnemyList el; 
+
+    public float default_chanceToEncounter = 0.10f;
+    public float chanceToEncounter;
 
     private void Start()
     {
-        NewEnemy(currentEnemy);
+        StartLevel();
+        d.ToggleDialogue(false);
+    }
+
+    private void StartLevel()
+    {
+        mm.GenerateNewPath();
     }
 
     public void NewEnemy(Enemy e)
@@ -21,7 +32,6 @@ public class BattleManager : MonoBehaviour
         questionsToAsk = currentEnemy.questionsAsked;
 
         d.ToggleDialogue(true);
-        d.SetToAnswers();
 
         currentPatience = currentEnemy.maxPatience;
 
@@ -67,14 +77,42 @@ public class BattleManager : MonoBehaviour
         d.SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)]);
 
         yield return new WaitForSeconds(2.5f);
-
+        
         currentEnemy = null;
         questionsToAsk = 0;
         currentPatience = 0;
         questionIndex = 0;
+        chanceToEncounter = default_chanceToEncounter;
 
         //give th eplayer the ability to move back
-        d.SetToMovement();
+        d.ToggleDialogue(false);
+    }
+
+    public void CheckMovement(int direction)
+    {
+        if (mm.CheckMove(direction))
+        {
+            if (mm.AreWeThere())
+            {
+                print("we mad eit");
+            }
+            else
+            {
+                if (Random.Range(0.0f, 100.0f) < chanceToEncounter)
+                {
+                    chanceToEncounter = default_chanceToEncounter;
+                    NewEnemy(el.GetRandomEnemy());
+                }
+                else
+                {
+                    chanceToEncounter *= 1.15f;
+                }
+            }
+        }
+        else
+        {
+            NewEnemy(el.GetRandomEnemy());
+        }
     }
 
     private void Update()

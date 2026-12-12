@@ -1,16 +1,46 @@
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class MapManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public List<int> directionsPath;
+    public int currentPathIndex = 0;
+
+    public int pathLength = 5;
+
+    public void GenerateNewPath()
     {
-        
+        directionsPath = new List<int>();
+        for (int i = 0; i < pathLength; i++)
+        {
+            directionsPath.Add(Random.Range(0, 3));
+        }
+        for (int i = 0; i < pathLength; i++) 
+        {
+            print(directionsPath[i]);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void IncreasePathLength(int increase)
     {
-        
+        pathLength += increase;
+    }
+
+    public bool CheckMove(int direction)
+    {
+
+        if (direction == directionsPath[currentPathIndex])
+        {
+            currentPathIndex++;
+            print("ture");
+            return true;
+        }
+        else return false;
+    }
+
+    public bool AreWeThere()
+    {
+        return currentPathIndex == pathLength - 1;
     }
 }
