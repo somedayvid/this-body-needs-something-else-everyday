@@ -20,4 +20,12 @@ public class Enemy : ScriptableObject
     public int questionsAsked;
 
     public float maxPatience;
+    public float losePatienceRate;
+    public float default_losePatienceRate;
+
+    public void Reset()
+    {
+        questionsAsked = 0;
+        losePatienceRate = default_losePatienceRate;
+    }
 }
