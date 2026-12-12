@@ -2,26 +2,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+public enum BodyPartState
+{
+    OKAY,
+    NUMB,
+    DROOPING,
+    MELTING,
+    DISASTER
+}
+
 public class Body : MonoBehaviour
 {
-    public class BodyPart
-    {
-        float maxHealth;
-        float currentHealth;
-        float deteriorationRate;
-
-        public BodyPart()
-        {
-
-        }
-
-        public void IncreaseHealth()
-        {
-            print("head health increased");
-        }
-    }
-
     public Dictionary<string, BodyPart> bodyParts;
+    public List<BodyPart> bodyPartList;
 
     private float yStart;
 
@@ -30,15 +24,14 @@ public class Body : MonoBehaviour
     private void Start()
     {
         bodyParts = new Dictionary<string, BodyPart>();
-        bodyParts.Add("head", new BodyPart());
-        bodyParts.Add("stomach", new BodyPart());
-        bodyParts.Add("leg", new BodyPart());
+        bodyParts.Add("head", bodyPartList[0]);
+        bodyParts.Add("stomach", bodyPartList[1]);
+        bodyParts.Add("leg", bodyPartList[2]);
     }
 
     public void ButtonDown(string bodypart)
     {
-
-        print("Pressed!");
+        //print("Pressed!");
     }
 
     private void Update()
@@ -54,6 +47,11 @@ public class Body : MonoBehaviour
                 {
                     currentlyDragging = bodyParts[hit.gameObject.name];
                     yStart = Mouse.current.position.ReadValue().y;
+                    print("UPPIES");
+                }
+                if(hit.tag == "Popup")
+                {
+                    Destroy(hit.gameObject);
                 }
             }
         }
@@ -62,7 +60,8 @@ public class Body : MonoBehaviour
         {
             if(Mouse.current.position.ReadValue().y > yStart)
             {
-                currentlyDragging.IncreaseHealth();
+                //TODO test thsi valeu
+                currentlyDragging.IncreaseHealth(10.0f);
             }
 
             currentlyDragging = null;

@@ -41,6 +41,6 @@ public class MapManager : MonoBehaviour
 
     public bool AreWeThere()
     {
-        return currentPathIndex == pathLength - 1;
+        return currentPathIndex == pathLength;
     }
 }

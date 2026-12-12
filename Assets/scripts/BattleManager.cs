@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BattleManager : MonoBehaviour
 {
@@ -10,15 +11,21 @@ public class BattleManager : MonoBehaviour
 
     public Dialogue d;
     public MapManager mm;
-    public EnemyList el; 
+    public EnemyList el;
+    public SceneManager sm;
 
     public float default_chanceToEncounter = 0.10f;
     public float chanceToEncounter;
 
+    public GameObject patienceBar;
+
+    public RectTransform patienceBarRect;
+    private float baseWidth;
     private void Start()
     {
         StartLevel();
         d.ToggleDialogue(false);
+        baseWidth = patienceBarRect.sizeDelta.x;
     }
 
     private void StartLevel()
@@ -69,12 +76,16 @@ public class BattleManager : MonoBehaviour
     public void EnemyAttack()
     {
         d.SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)]);
-        print("the player should have taken dmg here");
+        currentPatience *= 0.75f;
     }
 
     public IEnumerator EnemyLeaves()
     {
         d.SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)]);
+        currentEnemy.questionsAsked++;
+        currentEnemy.questionsAsked = Mathf.Clamp(currentEnemy.questionsAsked, 0, 4);
+        patienceBar.SetActive(false);
+        //i might want to grey out the dialogue options here too so the player doesnt try to click on them while we're leaving
 
         yield return new WaitForSeconds(2.5f);
         
@@ -83,6 +94,8 @@ public class BattleManager : MonoBehaviour
         currentPatience = 0;
         questionIndex = 0;
         chanceToEncounter = default_chanceToEncounter;
+
+        patienceBar.SetActive(true);
 
         //give th eplayer the ability to move back
         d.ToggleDialogue(false);
@@ -117,10 +130,15 @@ public class BattleManager : MonoBehaviour
 
     private void Update()
     {
+        if(currentEnemy == null) { return; }
+
         currentPatience -= Time.deltaTime;
+        
         if (currentPatience <= 0)
         {
             //something bad happens
         }
+
+        patienceBarRect.sizeDelta = new Vector2(baseWidth * (currentPatience/currentEnemy.maxPatience) ,patienceBarRect.sizeDelta.y);
     }
 }

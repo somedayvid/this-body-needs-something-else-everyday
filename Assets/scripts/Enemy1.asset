@@ -17,7 +17,8 @@ MonoBehaviour:
   attackImage: {fileID: 0}
   questionPool:
   - Are you happy right now?
-  correctAnswerPool: 00000000
+  - You don't come out often do you?
+  correctAnswerPool: 0000000001000000
   attackInsultPool:
   - What? Can't answer a simple question?
   enemyLeavePool:
