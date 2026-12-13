@@ -81,6 +81,7 @@ public class Body : MonoBehaviour
                     currentlyDragging.IncreaseHealth(25.0f);
                 }
                 else currentlyDragging.IncreaseHealth(10.0f);
+                AudioManager.Get().PlaySound("stretch");
             }
 
             currentlyDragging = null;

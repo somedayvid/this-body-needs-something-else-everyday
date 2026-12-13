@@ -13,7 +13,7 @@ public class Intro : MonoBehaviour
     public CutSceneDialogue itemList;
 
     private UnityAction onComplete;
-    public float charSpeed = 0.08f;
+    private float charSpeed = 0.1f;
 
     public bool skipIntro = false;
 

@@ -19,6 +19,7 @@ public class Dialogue : MonoBehaviour
 
     private bool waitForPlayerInput;
     private float autoAdvanceTime;
+    public GameObject continueIcon;
 
     public static Dialogue instance;
 
@@ -91,11 +92,16 @@ public class Dialogue : MonoBehaviour
     {
         if (waitForPlayerInput)
         {
+            if (!continueIcon.activeInHierarchy)
+            {
+                continueIcon.SetActive(true);
+            }
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 action?.Invoke();
                 AudioManager.Get().PlaySound("click");
                 waitForPlayerInput = false;
+                continueIcon.SetActive(false);
             }
         }
     }
