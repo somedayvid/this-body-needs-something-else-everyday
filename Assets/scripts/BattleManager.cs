@@ -60,7 +60,7 @@ public class BattleManager : MonoBehaviour
     {
         questionIndex = (int)Random.Range(0, currentEnemy.questionPool.Count - 1.0f);
 
-        Dialogue.Get().SetText(currentEnemy.questionPool[questionIndex], 0.07f);
+        Dialogue.Get().SetText(currentEnemy.questionPool[questionIndex], 0.1f);
         talkingButtons.SetActive(true);
     }
 
@@ -79,7 +79,7 @@ public class BattleManager : MonoBehaviour
         {
             charSprite.sprite = currentEnemy.upsetImage;
             Dialogue.Get().SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)], 0.02f, CheckQuestionsLeft, 0.8f);
-            currentPatience *= 0.75f;
+            //currentPatience *= 0.75f;
         }
     }
 

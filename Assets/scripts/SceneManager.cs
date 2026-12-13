@@ -109,6 +109,7 @@ public class ScenesManager : MonoBehaviour
         pu.StopSpawn();
         Dialogue.Get().ToggleDialogue(false);
         Dialogue.Get().ToggleJustDirections(false);
+        battleCanvas.SetActive(false);
         gameover = true;
         gameOverScreen.SetActive(true);
         Dialogue.Get().SetDialogueBox(gameOverMesh);
