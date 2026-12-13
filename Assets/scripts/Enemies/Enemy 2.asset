@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
   m_Name: Enemy 2
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  image: {fileID: 0}
-  hitImage: {fileID: 0}
-  attackImage: {fileID: 0}
+  defaultimage: {fileID: 21300000, guid: b05a1d158cc7dde499146b770b9f842e, type: 3}
+  upsetImage: {fileID: 21300000, guid: 81b4db5c8c44a1245b96ba95f8142226, type: 3}
+  leaveImage: {fileID: 0}
   questionPool:
   - You're soooo much prettier than me!
   - OMGG YOUR BOOTS ARE SOOO CUTE!!!!
