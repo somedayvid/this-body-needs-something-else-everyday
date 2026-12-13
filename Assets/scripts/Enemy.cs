@@ -6,9 +6,9 @@ using JetBrains.Annotations;
 [CreateAssetMenu(fileName = "Enemy", menuName = "Scriptable Objects/Enemy")]
 public class Enemy : ScriptableObject
 {
-    public Sprite image;
-    public Sprite hitImage;
-    public Sprite attackImage;
+    public Sprite defaultimage;
+    public Sprite upsetImage;
+    public Sprite leaveImage;
 
     public List<string> questionPool;
     //yes, maybe, no

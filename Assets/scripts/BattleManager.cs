@@ -73,7 +73,7 @@ public class BattleManager : MonoBehaviour
 
         if (--questionsToAsk == 0)
         {
-            StartCoroutine("EnemyLeaves");
+            EnemyLeaveDialogue();
         }
         else { AskAQuestion(); }
     }
@@ -84,14 +84,15 @@ public class BattleManager : MonoBehaviour
         currentPatience *= 0.75f;
     }
 
-    public IEnumerator EnemyLeaves()
+    public void EnemyLeaveDialogue()
     {
-        Dialogue.Get().SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)]);
+        Dialogue.Get().SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)], 0.15f, EnemyLeaves, 2.0f);
         patienceBar.SetActive(false);
         //i might want to grey out the dialogue options here too so the player doesnt try to click on them while we're leaving
+    }
 
-        yield return new WaitForSeconds(2.5f);
-        
+    private void EnemyLeaves()
+    {
         currentEnemy = null;
         questionsToAsk = 0;
         currentPatience = 0;
