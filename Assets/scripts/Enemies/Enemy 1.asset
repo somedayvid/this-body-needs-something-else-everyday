@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy 1
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - Ohhhhh... I am so tired...
+  - A youngling like you should have more energy.
+  - Could you help me cross the street?
+  - Kids these days have no manners!
+  - Everything was better back in the day.
+  - You know, you walk really slow?
+  - Speak with a little more energy deary.
+  - I can hardly hear you, you know?
+  - Your eyes look so dead.
+  - You look so pale.
+  - Can I have your skin?
+  correctAnswerPool: 0000000001000000000000000000000000000000000000000000000000000000010000000000000002000000
+  attackInsultPool:
+  - Are you ignoring me!
+  - How rude!
+  - Didn't your parents raise you right!
+  - I am your elder!
+  - Do you know respect!
+  - Kids these days!
+  - I'm getting too old for this.
+  enemyLeavePool:
+  - Hope I see you later darling.
+  - Don't stay up too late sweetie.
+  - Well, time to nap.
+  maxPatience: 50
+  losePatienceRate: 1

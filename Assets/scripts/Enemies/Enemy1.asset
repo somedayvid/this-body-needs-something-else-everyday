@@ -16,12 +16,28 @@ MonoBehaviour:
   hitImage: {fileID: 0}
   attackImage: {fileID: 0}
   questionPool:
-  - Are you happy right now?
+  - Do you know how you look right now?
   - You don't come out often do you?
-  correctAnswerPool: 0000000001000000
+  - Get enough sleep last night?
+  - You look like you could sleep more.
+  - Ever tried smiling more?
+  - I'd bet most people don't like you.
+  - Do you ever go out in the day?
+  - Your room is probably super dirty.
+  - Look who decided to come out!
+  - You look like a vampire.
+  - Ahh!
+  correctAnswerPool: 0200000002000000020000000000000001000000000000000200000001000000010000000100000003000000
   attackInsultPool:
-  - What? Can't answer a simple question?
+  - Heh, yea like I thought
+  - Fuckin' freak!
+  - What'd you say?
+  - Ahah! The fuck!?
   enemyLeavePool:
-  - Bah! Who cares!
-  questionsAsked: 1
-  maxPatience: 100
+  - Fuckin' creep...
+  - Fuckin' weirdo...
+  - Bah! What a freak!
+  - Who'd even want to talk to you
+  - Whatever... freak...
+  maxPatience: 20
+  losePatienceRate: 1

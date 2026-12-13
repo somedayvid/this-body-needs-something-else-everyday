@@ -60,7 +60,6 @@ public class BodyPart : MonoBehaviour
 
         }
     }
-
     public void IncreaseHealth(float amt)
     {
         currentHealth += amt;

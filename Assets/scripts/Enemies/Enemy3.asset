@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy3
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - Am I lost?
+  - Do you know where my house is?
+  - Could you accompany me home?
+  - Am I very drunk?
+  - Could I make it home myself?
+  - I don't know if I can make it home.
+  - Could you please help me?
+  - Do you know where this is?
+  - Do I know where this is?
+  - I'm so lonely.
+  - It sure is cold out today.
+  correctAnswerPool: 0200000002000000020000000100000000000000010000000100000000000000010000000100000003000000
+  attackInsultPool:
+  - You wouldn't even help anyone!
+  - What if I died!?
+  - Do you have no conscience?
+  - So heartless!
+  enemyLeavePool:
+  - I think I've sobered up enough.
+  - Oh! I recognize this street.
+  - Ah. My friend lives around here.
+  - I'll probably be fine.
+  maxPatience: 20
+  losePatienceRate: 1

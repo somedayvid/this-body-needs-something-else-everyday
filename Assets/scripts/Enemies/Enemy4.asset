@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy4
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - My life is soooo miserable...
+  - I have no friends at all...
+  - My job is sucking the life out of me.
+  - My parents hate me.
+  - Am I your friend?
+  - Can we hang out?
+  - Everything always sucks.
+  - Everyone is out to get me.
+  - It'd be better if I just didn't exist...
+  - I am such a burden...
+  - Does anybody even like me?
+  correctAnswerPool: 0000000002000000000000000200000000000000010000000000000000000000020000000200000001000000
+  attackInsultPool:
+  - You think you're too good for anybody!
+  - You probably wish I were dead...
+  - You are a terrible friend.
+  - You're exhausting to be around.
+  - So much for being a friend.
+  - So you're just lying to me!?
+  enemyLeavePool:
+  - At least you're here.
+  - Well, I'm off. See ya!
+  - Huh, I feel better now.
+  - I guess life ain't too shabby.
+  maxPatience: 20
+  losePatienceRate: 1

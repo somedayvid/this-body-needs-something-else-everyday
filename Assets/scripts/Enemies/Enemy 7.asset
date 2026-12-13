@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy 7
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - Gosh. You are so much bigger than I remember.
+  - You were just this little when you were born.
+  - Do you love me?
+  - Do you resent me for the way I treated you?
+  - I tried my best you know?
+  - I feared I would never be enough.
+  - Was I a terrible father?
+  - Do I look that different?
+  - Hah, I bet you're very popular.
+  - You look so much like your mother.
+  - 'Do I seem familiar at all? '
+  correctAnswerPool: 0100000001000000000000000200000000000000010000000200000001000000000000000300000001000000
+  attackInsultPool:
+  - I didn't want to have to do this.
+  - Sometimes it's just so hard to take care of you.
+  - This hurts me more than it hurts you.
+  - Nobody else would do this for you.
+  enemyLeavePool:
+  - Oh, you're leaving already?
+  - Love ya kiddo.
+  - I'll treat ya to something nice later, eh?
+  maxPatience: 20
+  losePatienceRate: 1

@@ -4224,8 +4224,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyList
   list:
+  - {fileID: 11400000, guid: 2069f4e9794b857478bbf2f3483f3ff1, type: 2}
+  - {fileID: 11400000, guid: 9c8734671f479b14c9a423f3637e255a, type: 2}
+  - {fileID: 11400000, guid: e9ed9181c5f4b324dbe04d36c3f56eaa, type: 2}
+  - {fileID: 11400000, guid: 8220b1036c46d87488093a35572dbca3, type: 2}
+  - {fileID: 11400000, guid: 2fa803b61a0c39346b29de29535c30bc, type: 2}
+  - {fileID: 11400000, guid: a8308a03263212c4b806c020f1fa2197, type: 2}
+  - {fileID: 11400000, guid: 32877ad0d0406184a91485a96c546452, type: 2}
+  - {fileID: 11400000, guid: a6eaf2df09d02ec4cb2972c26cf62e74, type: 2}
   - {fileID: 11400000, guid: 26ababa21dc97f946b9797298877fdc7, type: 2}
   - {fileID: 11400000, guid: 66076d13004abe543a3e6236b519d459, type: 2}
+  - {fileID: 11400000, guid: 034fecd7bfc02204699b78e4af37d084, type: 2}
+  - {fileID: 11400000, guid: e7eaa0b0ce4ddb149bf7d790deea1d64, type: 2}
+  - {fileID: 11400000, guid: b2f834f05dd5e39469f71925883b2446, type: 2}
 --- !u!1 &1964518460
 GameObject:
   m_ObjectHideFlags: 0

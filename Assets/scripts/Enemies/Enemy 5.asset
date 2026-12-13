@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy 5
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - Hellooo, precious... You're so beautiful.
+  - You look just as beautiful as the day I met you.
+  - Do you love me?
+  - You are so big now.
+  - Do you remember me?
+  - Do you hate me for not being there for you?
+  - Do you resent me?
+  - Was I a terrible mother?
+  - I did my best! I tried! It was my best!
+  - You look so much like your father.
+  - Do I look familiar to you?
+  correctAnswerPool: 0300000002000000000000000000000001000000020000000200000002000000010000000300000001000000
+  attackInsultPool:
+  - Don't lie to your mother! Please!
+  - I do this because I love you!
+  - Nobody else would do this for you!
+  - This hurts me more than you!
+  enemyLeavePool:
+  - Oh. You're leaving again.
+  - Did I do something wrong?
+  - Call me.
+  - I love you.
+  maxPatience: 20
+  losePatienceRate: 1

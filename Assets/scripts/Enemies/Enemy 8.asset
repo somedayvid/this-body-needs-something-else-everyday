@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy 8
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - You... wow... your eyes are striking.
+  - You look like you can see a lot...
+  - Can I have a look at them? Closer?
+  - They look like jewels.
+  - They... wow.
+  - Do you realize how they shine?
+  - They're brilliant. Your eyes. The rest... well y'know.
+  - You could probably see from here to Canada.
+  - Do you want to trade?
+  - Something of this quality is quite rare, you know?
+  - Can I have your eyes?
+  correctAnswerPool: 0100000001000000020000000100000003000000020000000100000002000000020000000200000002000000
+  attackInsultPool:
+  - YOU DON'T KNOW QUALITY, I KNOW QUALITY!
+  - Who do you think you are?
+  - Just because your eyes are beautiful doesn't mean you are.
+  - I'M GONNA TAKE EM
+  enemyLeavePool:
+  - I'll come back with something just as valuable. Wait here.
+  - Blast! Nothing to trade right now!
+  - I shouldn't have left my valuables at home!
+  - I'll need to find something real good to trade...
+  maxPatience: 20
+  losePatienceRate: 1

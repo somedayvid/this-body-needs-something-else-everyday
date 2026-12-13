@@ -19,10 +19,4 @@ public class Enemy : ScriptableObject
 
     public float maxPatience;
     public float losePatienceRate;
-    public float default_losePatienceRate;
-
-    public void Reset()
-    {
-        losePatienceRate = default_losePatienceRate;
-    }
 }

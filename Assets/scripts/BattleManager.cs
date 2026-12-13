@@ -8,6 +8,7 @@ public class BattleManager : MonoBehaviour
     private Enemy currentEnemy;
     private int questionsToAsk;
     private float currentPatience = 0;
+    private float patienceDeteriorationRate;
     private int questionIndex;
 
     public EnemyList el;
@@ -44,6 +45,7 @@ public class BattleManager : MonoBehaviour
         Dialogue.Get().ToggleDialogue(true);
 
         currentPatience = currentEnemy.maxPatience;
+        patienceDeteriorationRate = currentEnemy.losePatienceRate;
 
         AskAQuestion();
     }
@@ -57,7 +59,7 @@ public class BattleManager : MonoBehaviour
 
     public void Response(int choice)
     {
-        if(choice == currentEnemy.correctAnswerPool[questionIndex]) 
+        if(choice == currentEnemy.correctAnswerPool[questionIndex] || currentEnemy.correctAnswerPool[questionIndex] == 3) 
         {
             //anyways this increases the patience a bit
             //idk hwo much it should increase by
@@ -135,7 +137,7 @@ public class BattleManager : MonoBehaviour
     {
         if(currentEnemy == null) { return; }
 
-        currentPatience -= Time.deltaTime;
+        currentPatience -= Time.deltaTime * patienceDeteriorationRate;
         
         if (currentPatience <= 0)
         {

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a30a5b2bad99e43a1f08a1496601a9, type: 3}
+  m_Name: Enemy 3
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  image: {fileID: 0}
+  hitImage: {fileID: 0}
+  attackImage: {fileID: 0}
+  questionPool:
+  - I didn't want to have met you here. Today.
+  - Do you want to go?
+  - Can you tell I want to go?
+  - I'm going to the store for razors. You?
+  - Are you going to buy a gun?
+  - Do I look like I'll make it?
+  - 'Do you think you''ll make it? '
+  - This is a very unfortunate time isn't it?
+  - Are we doomed?
+  - I'll see you next time?
+  - Do you think this will ever end?
+  correctAnswerPool: 0300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+  attackInsultPool:
+  - I don't know if this will ever end.
+  enemyLeavePool:
+  - Goodbye.
+  - I'm sure you'll make it.
+  - Good luck. You'll need it.
+  maxPatience: 999999
+  losePatienceRate: 0

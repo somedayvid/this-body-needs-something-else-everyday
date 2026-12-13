@@ -16,16 +16,25 @@ MonoBehaviour:
   hitImage: {fileID: 0}
   attackImage: {fileID: 0}
   questionPool:
-  - Yo. Do you know where you're going?
-  - I am lost?
+  - Do you know where you're going?
   - Are you lost?
-  - Where is your house? Is it nearby?
+  - Is your house nearby?
   - Do you need help?
-  correctAnswerPool: 0000000002000000000000000000000000000000
+  - You look like you need help.
+  - I can help you.
+  - Just point to your house.
+  - I'm here to help you.
+  - You could be home right now.
+  - I'll walk with you.
+  - It's not safe out here at night.
+  correctAnswerPool: 0000000002000000020000000200000002000000020000000200000002000000000000000200000001000000
   attackInsultPool:
   - So it's nearby then!
   - You go on ahead!
+  - I'll protect you
   enemyLeavePool:
-  - You
-  questionsAsked: 1
-  maxPatience: 100
+  - I guess you know where it is...
+  - It's getting pretty late huh?
+  - Gah, you're not worth the effort.
+  maxPatience: 20
+  losePatienceRate: 1
