@@ -10,19 +10,21 @@ public class Popups : MonoBehaviour
     //the rate of this popup thing should be effected by the state of the bodyparts too
     public GameObject popup;
     public Transform popupScene;
+    public GameObject disposableChild;
+    private Transform childThing;
 
     public CutSceneDialogue textPool;
 
     public void StartSpawn()
     {
         StartCoroutine("SpawnPopup");
+        childThing = Instantiate(disposableChild, popupScene, false).transform;
     }
 
     private IEnumerator SpawnPopup()
     {
         yield return new WaitForSeconds(3.0f);
-        GameObject pop = Instantiate(popup);
-        pop.transform.SetParent(popupScene, false);
+        GameObject pop = Instantiate(popup, childThing, false);
         Camera main = Camera.main;
         Vector3 spawnPos = new Vector3(
             Random.Range(-350, 350),
@@ -37,9 +39,6 @@ public class Popups : MonoBehaviour
     public void StopSpawn()
     {
         StopCoroutine("SpawnPopup");
-        while (popupScene.transform.childCount > 0)
-        {
-            Destroy(popupScene.transform.GetChild(0).gameObject);
-        }
+        Destroy(childThing.gameObject);
     }
 }
