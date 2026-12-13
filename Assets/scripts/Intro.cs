@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Intro : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class Intro : MonoBehaviour
     public float charSpeed = 0.08f;
 
     public bool skipIntro = false;
+
+    public RectTransform bodyRectMask;
 
     public int index = 0;
 
@@ -36,10 +39,10 @@ public class Intro : MonoBehaviour
         if(index > intro.textList.Count)
         {
             onComplete.Invoke();
-
         }
         else if(index == intro.textList.Count)
         {
+            bodyRectMask.gameObject.SetActive(false);
             scene.SetActive(true);
             Dialogue.Get().SetDialogueBox(mesh);
             Dialogue.Get().SetText("this body needs something else everyday.", charSpeed, NextLine);
@@ -47,6 +50,11 @@ public class Intro : MonoBehaviour
         else
         {
             Dialogue.Get().SetText(intro.textList[index], charSpeed, NextLine);
+        }
+
+        if(index == 2)
+        {
+            bodyRectMask.sizeDelta = new Vector2(384, 512);
         }
     }
 }
