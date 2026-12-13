@@ -39,6 +39,9 @@ public class Popups : MonoBehaviour
     public void StopSpawn()
     {
         StopCoroutine("SpawnPopup");
-        Destroy(childThing.gameObject);
+        if (childThing != null)
+        {
+            Destroy(childThing.gameObject);
+        }
     }
 }

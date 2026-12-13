@@ -21,6 +21,9 @@ public class ScenesManager : MonoBehaviour
     public TextMeshProUGUI directionsMesh;
 
     public static ScenesManager instance;
+
+    public GameObject gameOverScreen;
+    public TextMeshProUGUI gameOverMesh;
     public static ScenesManager Get()
     {
         return instance;
@@ -72,6 +75,7 @@ public class ScenesManager : MonoBehaviour
     private void GameplayStart()
     {
         Dialogue.Get().ClearCurrentMesh();
+        intro.ClearMesh();
         introScene.SetActive(false);
         battleCanvas.SetActive(true);
         DayCounter.Get().IterateDay();
@@ -81,18 +85,38 @@ public class ScenesManager : MonoBehaviour
 
     public void DayFinished()
     {
+        body.Reset();
         mm.IncreasePathLength(2);
         pu.StopSpawn();
         battleCanvas.SetActive(false);
         winScene.SetActive(true);
         Dialogue.Get().SetDialogueBox(winMesh);
-        Dialogue.Get().SetText("You did it. There is still tomorrow though and unfortunately..", 0.12f, BackToIntro);
+        Dialogue.Get().SetText("You did it, but there is still tomorrow and unfortunately..", 0.12f, BackToIntro);
     }
 
     private void BackToIntro()
     {
         winScene.SetActive(false);
+        intro.ToggleMesh(true);
         intro.skipIntro = true;
         intro.NextLine();
+    }
+
+    public bool gameover = false;
+
+    public void GameOver()
+    {
+        pu.StopSpawn();
+        Dialogue.Get().ToggleDialogue(false);
+        Dialogue.Get().ToggleJustDirections(false);
+        gameover = true;
+        gameOverScreen.SetActive(true);
+        Dialogue.Get().SetDialogueBox(gameOverMesh);
+        Dialogue.Get().SetText("You did not make it to the store. I think it was day " + DayCounter.Get().day.ToString(), 0.09f, ReloadGame);
+    }
+
+    private void ReloadGame()
+    {
+        SceneManager.LoadScene(0);
     }
 }

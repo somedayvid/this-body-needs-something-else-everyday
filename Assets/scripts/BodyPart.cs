@@ -9,7 +9,9 @@ public class BodyPart : MonoBehaviour
     public List<Sprite> deteriorationImageList;
 
     public float maxHealth = 100.0f;
-    private float currentHealth;
+    public float currentHealth;
+    public float healthOverride;
+    public bool introThing = false;
 
     public float deteriorationRate;
 
@@ -24,11 +26,13 @@ public class BodyPart : MonoBehaviour
     {
         currentState = BodyPartState.OKAY;
         currentHealth = maxHealth;
+        currentHealth = healthOverride;
         img = GetComponent<Image>();
     }
 
     private void Update()
     {
+        if (ScenesManager.Get().gameover) return;
         currentHealth -= deteriorationRate * Time.deltaTime;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         if (currentHealth >= 85)

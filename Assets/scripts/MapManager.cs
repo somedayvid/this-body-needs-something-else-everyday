@@ -21,6 +21,7 @@ public class MapManager : MonoBehaviour
 
     public void GenerateNewPath()
     {
+        currentPathIndex = 0;
         directionsPath = new List<int>();
         for (int i = 0; i < pathLength; i++)
         {

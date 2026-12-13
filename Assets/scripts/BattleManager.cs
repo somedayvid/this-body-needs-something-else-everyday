@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class BattleManager : MonoBehaviour
 {
@@ -21,7 +22,10 @@ public class BattleManager : MonoBehaviour
     public RectTransform patienceBarRect;
 
     public TextMeshProUGUI combatDialogueBox;
+    public GameObject talkingButtons;
     private float baseWidth;
+
+    public Image charSprite;
 
     private float maxPatienceStartModifier;
     private void Start()
@@ -47,6 +51,8 @@ public class BattleManager : MonoBehaviour
         currentPatience = currentEnemy.maxPatience;
         patienceDeteriorationRate = currentEnemy.losePatienceRate;
 
+        charSprite.sprite = currentEnemy.defaultimage;
+
         AskAQuestion();
     }
 
@@ -54,23 +60,31 @@ public class BattleManager : MonoBehaviour
     {
         questionIndex = (int)Random.Range(0, currentEnemy.questionPool.Count - 1.0f);
 
-        Dialogue.Get().SetText(currentEnemy.questionPool[questionIndex]);
+        Dialogue.Get().SetText(currentEnemy.questionPool[questionIndex], 0.07f);
+        talkingButtons.SetActive(true);
     }
 
     public void Response(int choice)
     {
+        talkingButtons.SetActive(false);
         if(choice == currentEnemy.correctAnswerPool[questionIndex] || currentEnemy.correctAnswerPool[questionIndex] == 3) 
         {
             //anyways this increases the patience a bit
             //idk hwo much it should increase by
-            currentPatience += 100;
+            currentPatience += 5;
             currentPatience = Mathf.Clamp(currentPatience, 0, currentEnemy.maxPatience);
+            CheckQuestionsLeft();
         }
         else
         {
-            EnemyAttack();
+            charSprite.sprite = currentEnemy.upsetImage;
+            Dialogue.Get().SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)], 0.02f, CheckQuestionsLeft, 0.8f);
+            currentPatience *= 0.75f;
         }
+    }
 
+    private void CheckQuestionsLeft()
+    {
         if (--questionsToAsk == 0)
         {
             EnemyLeaveDialogue();
@@ -78,16 +92,13 @@ public class BattleManager : MonoBehaviour
         else { AskAQuestion(); }
     }
 
-    public void EnemyAttack()
-    {
-        Dialogue.Get().SetText(currentEnemy.attackInsultPool[(int)Random.Range(0, currentEnemy.attackInsultPool.Count - 1.0f)]);
-        currentPatience *= 0.75f;
-    }
+    public Sprite emptyImg;
 
     public void EnemyLeaveDialogue()
     {
-        Dialogue.Get().SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)], 0.15f, EnemyLeaves, 2.0f);
+        Dialogue.Get().SetText(currentEnemy.enemyLeavePool[(int)Random.Range(0, currentEnemy.enemyLeavePool.Count - 1.0f)], 0.1f, EnemyLeaves, 2.0f);
         patienceBar.SetActive(false);
+        charSprite.sprite = emptyImg;
         //i might want to grey out the dialogue options here too so the player doesnt try to click on them while we're leaving
     }
 
@@ -107,6 +118,24 @@ public class BattleManager : MonoBehaviour
 
     public void CheckMovement(int direction)
     {
+        StartCoroutine("WalkAnimation", direction);
+    }
+
+    public RectTransform bgImgRect;
+
+    private IEnumerator WalkAnimation(int direction)
+    {
+        Dialogue.Get().ToggleJustDirections(false);
+        AudioManager.Get().PlaySound("walk");
+        bgImgRect.anchoredPosition = new Vector3(bgImgRect.anchoredPosition.x, bgImgRect.anchoredPosition.y + 1);
+        yield return new WaitForSeconds(0.1f);
+        bgImgRect.anchoredPosition = new Vector3(bgImgRect.anchoredPosition.x, bgImgRect.anchoredPosition.y - 1);
+        yield return new WaitForSeconds(0.14f);
+        bgImgRect.anchoredPosition = new Vector3(bgImgRect.anchoredPosition.x, bgImgRect.anchoredPosition.y + 1);
+        yield return new WaitForSeconds(0.12f);
+        bgImgRect.anchoredPosition = new Vector3(bgImgRect.anchoredPosition.x, bgImgRect.anchoredPosition.y - 1);
+        yield return new WaitForSeconds(0.23f);
+
         if (MapManager.Get().CheckMove(direction))
         {
             if (MapManager.Get().AreWeThere())
@@ -115,16 +144,17 @@ public class BattleManager : MonoBehaviour
             }
             else
             {
-                if (Random.Range(0.0f, 100.0f) < chanceToEncounter)
-                {
-                    chanceToEncounter = default_chanceToEncounter;
-                    NewEnemy(el.GetRandomEnemy());
-                    print("soemhow tell the player that even if you do everything right, you may fail");
-                }
-                else
-                {
-                    chanceToEncounter *= 1.15f;
-                }
+                //if (Random.Range(0.0f, 100.0f) < chanceToEncounter)
+                //{
+                //    chanceToEncounter = default_chanceToEncounter;
+                //    NewEnemy(el.GetRandomEnemy());
+                //    print("soemhow tell the player that even if you do everything right, you may fail");
+                //}
+                //else
+                //{
+                    Dialogue.Get().ToggleJustDirections(true);
+                    //chanceToEncounter *= 1.15f;
+                //}
             }
         }
         else
@@ -132,6 +162,7 @@ public class BattleManager : MonoBehaviour
             print("tell the player taht they went the wrong way");
             NewEnemy(el.GetRandomEnemy());
         }
+
     }
 
     private void Update()
@@ -142,7 +173,7 @@ public class BattleManager : MonoBehaviour
         
         if (currentPatience <= 0)
         {
-            //something bad happens
+            ScenesManager.Get().GameOver();
         }
 
         patienceBarRect.sizeDelta = new Vector2(baseWidth * (currentPatience/currentEnemy.maxPatience) ,patienceBarRect.sizeDelta.y);

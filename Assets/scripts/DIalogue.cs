@@ -43,6 +43,11 @@ public class Dialogue : MonoBehaviour
         directionalOptions.SetActive(!ol);
     }
 
+    public void ToggleJustDirections(bool ol)
+    {
+        directionalOptions.SetActive(ol);
+    }
+
     public void SetText(string line, float textSpeed = 0.15f, UnityAction onComplete = null, float autoAdvanceTime = 0.0f)
     {
         text.text = line;
@@ -89,6 +94,7 @@ public class Dialogue : MonoBehaviour
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 action?.Invoke();
+                AudioManager.Get().PlaySound("click");
                 waitForPlayerInput = false;
             }
         }

@@ -12,7 +12,8 @@ public class PopupObject : MonoBehaviour
 
     private IEnumerator IncreaseScale()
     {
-        yield return new WaitForSeconds(10.0f);
-        rt.localScale = rt.localScale * (Time.deltaTime * 1.1f);
+        yield return new WaitForSeconds(1.0f);
+        rt.localScale = rt.localScale * 1.1f;
+        StartCoroutine("IncreaseScale");
     }
 }
